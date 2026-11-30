@@ -24,6 +24,10 @@ def main() -> None:
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "wb") as f:
         f.write(encoded)
+    # Read-back verification: the file on disk must hold exactly the line.
+    with open(OUTPUT_PATH, "rb") as f:
+        written = f.read()
+    assert written == encoded, "written file does not match the fortune"
     print(f"Wrote {len(text)} characters to {OUTPUT_PATH}")
 
 
